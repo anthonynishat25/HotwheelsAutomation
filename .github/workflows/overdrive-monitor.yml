@@ -1,7 +1,7 @@
 name: Hot Wheels 2027 Overdrive monitor
 on:
   schedule:
-    - cron: '2/5 * * * *'
+    - cron: '10 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: read

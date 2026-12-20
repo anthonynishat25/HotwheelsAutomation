@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Mattel Order Catalog",
+  "version": "2.5.0",
+  "description": "Scan Mattel orders, keep a catalog, export Excel and visual HTML.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://creations.mattel.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

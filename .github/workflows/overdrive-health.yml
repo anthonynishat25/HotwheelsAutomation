@@ -1,0 +1,29 @@
+name: Overdrive email test and daily health
+on:
+  schedule:
+    - cron: '17 16 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Email test or live page health check'
+        required: true
+        type: choice
+        options:
+          - test
+          - health
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test email or health check
+        env:
+          MONITOR_MODE: ${{ github.event_name == 'schedule' && 'health' || inputs.mode }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python overdrive-monitor/monitor.py
